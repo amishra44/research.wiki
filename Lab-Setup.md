@@ -65,10 +65,10 @@ cat  /var/lib/dhcp/dhcpd.leases
 
 A machine has multiple IP addresses. Usually, in the latest servers, the IP for the machine, the one that you use to ssh to it, is different from the one that you use for IPMI. IPMI has its own IP. For the current servers the IPMI IP is the one that in the leases shows as “iDRAC …” or “GIGABYTE …”. The user/password s of IPMI are different based on the machine.
 
-## Check Status, Start and Stop
+## Start and Stop
 Use IPMI to turn check status and on/off machines.
 
-To ceck status
+To check status
  
 antonio@terra:~$ ipmitool -I lanplus -H 192.168.1.20 -U admin -P password chassis power status
 Chassis Power is off
@@ -84,61 +84,33 @@ Chassis Power Control: Down/Off
 
 ## Serial Connections
 
- 
-
-About the serial connection. There is no /dev/ttyS3 – I never wrote that.
-
- 
-
 On terra you can minicom to
 
 /dev/ttyUSB0 à Broadcom smartNIC (installed in pluto) <<< DO NOT TOUCH THIS AT THE MOMENT
-
 /dev/ttyUSB1 -> luna
-
 /dev/ttyUSB2 -> pluto
-
 /dev/ttyUSB3 -> sole
 
 Please be aware of the connections
 
 Terra /dev/ttyUSB1 ---connected to--- Luna /dev/ttyS1 <<< THERE IS A COSOLE ON THIS, THUS DON’T PLAY WITH IT
-
 Terra /dev/ttyUSB2 ---connected to--- Pluto /dev/ttyS1 <<< THERE IS A COSOLE ON THIS, THUS DON’T PLAY WITH IT
-
 Terra /dev/ttyUSB3 ---connected to--- Sole /dev/ttyAMA0 <<< THERE IS A COSOLE ON THIS, THUS DON’T PLAY WITH IT
 
 ## Credentails
-
-USR aman PWD aman
-USR amir PWD amir
-For pluto the USR is root, the PWD is calvin.
-
-## Notes 
-* please do not turn on/off terra. (at the moment you shouldn’t be able to.) If you do so, someone have to go to the Univ… check the wiki for examples but for sole
-* PLEASE, TURN OFF COMPUTERs THAT ARE NOT USED – they are in my office, the temperature may go up uncontrollably
-Another point from your emails
-
- 
-
-NEVER CONNECT TO SERVER WITH ROOT
-
- 
-
 First connect to machines with your user name/password, then do sudo
 
- 
+### SSH
+USR aman PWD aman
+USR amir PWD amir
 
-Please DO NOT CHANGE this
+### Serial
+For pluto the USR is root, the PWD is calvin.
 
- 
-
-root/calvin is for IPMI only
-
- 
-
-admin/password is for IPMI only
-
- 
-
-If you are not familiar with IPMI please study it. Be careful when you change things via IPMI we may lost the access to servers. It is very possible that I cannot go to the university to fix them for quite some time. BE CAREFUL, IF YOU ARE UNSURE DON’T DO OR ASK ME BEFORE DOING.
+## PLEASE READ - Very Important Notes 
+* Please do not turn on/off terra. (at the moment you shouldn’t be able to.) If you do so, someone have to go to the Univ… check the wiki for examples but for sole
+* PLEASE, TURN OFF COMPUTERs THAT ARE NOT USED – they are in my office, the temperature may go up uncontrollably
+Another point from your emails
+* NEVER CONNECT TO SERVER WITH ROOT
+* Please DO NOT CHANGE this: root/calvin is for IPMI only, admin/password is for IPMI only
+* If you are not familiar with IPMI please study it. Be careful when you change things via IPMI we may lost the access to servers. It is very possible that I cannot go to the university to fix them for quite some time. BE CAREFUL, IF YOU ARE UNSURE DON’T DO OR ASK ME BEFORE DOING.
